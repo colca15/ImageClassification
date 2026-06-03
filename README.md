@@ -1,15 +1,12 @@
-# COMP3314 — Image Classification
-
-**Team:** Lin Zhongxi & Song Kening  
-**Course:** COMP3314, University of Hong Kong, Spring 2025
+# Image Classification
 
 ---
 
 ## Overview
 
-This repository contains our solution for the COMP3314 Assignment 3 Kaggle competition. The task is to classify 32×32 RGB images into 10 categories using a training set of 50,000 labeled images and a test set of 10,000 images.
+This repository contains a model to classify 32×32 RGB images into 10 categories using a training set of 50,000 labeled images and a test set of 10,000 images.
 
-Our approach combines classical feature extraction techniques with an ensemble of machine learning models: we extract handcrafted features (HOG, LBP, GLCM, color histograms, and color moments), apply PCA for dimensionality reduction, then train four classifiers and combine them via soft-voting.
+The approach combines classical feature extraction techniques with an ensemble of machine learning models: extracting handcrafted features (HOG, LBP, GLCM, color histograms, and color moments), applying PCA for dimensionality reduction, then training four classifiers and combining them via soft-voting.
 
 ---
 
@@ -18,18 +15,12 @@ Our approach combines classical feature extraction techniques with an ensemble o
 ```
 .
 ├── Image Classification.ipynb       # Main notebook — feature extraction, training, prediction
-├── PyTorch Basics.ipynb             # Supplementary: PyTorch tensor & autograd tutorial
-├── Neural Networks.ipynb            # Supplementary: linear regression with PyTorch
-├── PyTorch d2l Matplotlib.ipynb     # Supplementary: matplotlib utilities (d2l book)
-├── COMP3314 Assignment 3 Report.pdf # Project report
-├── final_submission.csv             # Kaggle submission output
 ├── dataset_improved.npz             # Pre-extracted features (generated, ~520 MB)
 ├── data/
 │   ├── train_ims/                   # 50,000 training images
 │   ├── test_ims/                    # 10,000 test images
 │   ├── train.csv                    # Training labels
 │   ├── test.csv                     # Test image list
-│   └── house_tiny.csv               # Sample CSV for the PyTorch Basics notebook
 └── .gitignore
 ```
 
@@ -37,7 +28,7 @@ Our approach combines classical feature extraction techniques with an ensemble o
 
 ## Pipeline
 
-1. **Feature Extraction** — For each image, we compute:
+1. **Feature Extraction** — For each image, compute:
    - **HOG** — oriented gradient histograms (9 orientations, 4×4 cells, 2×2 blocks)
    - **Color histogram** — 32-bin histograms per RGB channel
    - **LBP** — uniform local binary patterns (8 points, radius 1)
@@ -90,12 +81,6 @@ SVM achieved the highest single-model accuracy. The soft-voting ensemble traded 
 - `Pillow`
 - `tqdm`
 
-**Supplementary (for the PyTorch tutorial notebooks):**
-
-- `torch`
-- `d2l`
-- `matplotlib`
-
 ---
 
 ## How to Run
@@ -126,8 +111,3 @@ SVM achieved the highest single-model accuracy. The soft-voting ensemble traded 
    > **Note:** Feature extraction + augmentation takes approximately 18 minutes on 50,000 images.
 
 ---
-
-## Team
-
-- **Lin Zhongxi** & **Song Kening**
-- University of Hong Kong — COMP3314, Spring 2025
