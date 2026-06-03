@@ -109,5 +109,3 @@ SVM achieved the highest single-model accuracy. The soft-voting ensemble traded 
 3. Run all cells in `Image Classification.ipynb` sequentially.
 
    > **Note:** Feature extraction + augmentation takes approximately 18 minutes on 50,000 images.
-
----
