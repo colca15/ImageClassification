@@ -6,7 +6,10 @@
 
 This repository contains a model to classify 32×32 RGB images into 10 categories using a training set of 50,000 labeled images and a test set of 10,000 images.
 
-The approach combines classical feature extraction techniques with an ensemble of machine learning models: extracting handcrafted features (HOG, LBP, GLCM, color histograms, and color moments), applying PCA for dimensionality reduction, then training four classifiers and combining them via soft-voting.
+Our approach has two parts:
+
+- **Traditional ML:** Extract handcrafted features (HOG, LBP, GLCM, color histograms, and color moments), apply PCA for dimensionality reduction, then train four classifiers and combine them via soft-voting.
+- **Deep Learning (PyTorch):** Using the same pre-extracted features, train a 3-layer feedforward neural network (FNN) with PyTorch, achieving higher accuracy than the ensemble method.
 
 ---
 
@@ -50,7 +53,14 @@ The approach combines classical feature extraction techniques with an ensemble o
 
 6. **Ensemble** — Soft-voting `VotingClassifier` combines all four models.
 
-7. **Prediction** — Final predictions are written to `final_submission.csv`.
+7. **Prediction** — The ensemble model generates final predictions, written to `final_submission.csv`.
+
+8. **PyTorch Deep Learning (FNN)** — As an alternative approach, a feedforward neural network is trained on the same PCA-reduced features:
+   - Load pre-extracted features from `dataset_improved.npz`
+   - Standardize with `StandardScaler` and reduce to 357 dimensions with PCA (80% variance)
+   - Split into 90% training / 10% validation sets
+   - 3-layer architecture: 357 → 256 → 256 → 10, with ReLU activations and Dropout (0.1 / 0.7)
+   - Train for 20 epochs with SGD (lr=0.2), CrossEntropyLoss, batch size 250
 
 ---
 
@@ -65,8 +75,9 @@ Accuracy on the 10% validation split (5,000 samples):
 | Random Forest | 52.64% |
 | XGBoost | 60.32% |
 | Majority Vote (Ensemble) | 62.84% |
+| FNN (PyTorch, 3-layer) | 72.36% |
 
-SVM achieved the highest single-model accuracy. The soft-voting ensemble traded off peak accuracy for robustness.
+SVM achieved the highest single-model accuracy among traditional ML models. The FNN trained with PyTorch outperformed all traditional models and the ensemble. The soft-voting ensemble traded off peak accuracy for robustness.
 
 ---
 
@@ -80,6 +91,12 @@ SVM achieved the highest single-model accuracy. The soft-voting ensemble traded 
 - `scikit-image`
 - `Pillow`
 - `tqdm`
+- `torch`
+
+**Supplementary (for the PyTorch tutorial notebooks):**
+
+- `d2l`
+- `matplotlib`
 
 ---
 
@@ -89,12 +106,12 @@ SVM achieved the highest single-model accuracy. The soft-voting ensemble traded 
 
 1. Install dependencies:
    ```bash
-   pip install numpy pandas scikit-learn xgboost scikit-image Pillow tqdm
+   pip install numpy pandas scikit-learn xgboost scikit-image Pillow tqdm torch
    ```
 
 2. Ensure `dataset_improved.npz` is in the project root.
 
-3. Open `Image Classification.ipynb`, jump to the cell that loads from `.npz`, and run from there through the end.
+3. Open `Image Classification.ipynb`, jump to the cell that loads from `.npz`, and run from there through the end to run both the traditional ML and PyTorch DL pipelines.
 
 ### Full pipeline (extract features from scratch)
 
